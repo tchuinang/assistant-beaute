@@ -79,6 +79,9 @@ class SkinDiagnosticSystem:
     def diagnose(self, responses: list[str]) -> Diagnosis:
         clauses = [c for response in responses for c in _CLAUSE_END.split(normalize(response)) if c.strip()]
         types = _findings(SKIN_TYPE_SIGNS, clauses)
+        if any(finding.name == "Peau Mixte" for finding in types):
+            # Une peau mixte a par définition des zones grasses et sèches : ces signes ne la contredisent pas.
+            types = [finding for finding in types if finding.name not in ("Peau Grasse", "Peau Sèche")]
         return Diagnosis(types[0] if types else None, _findings(SKIN_PROBLEM_SIGNS, clauses))
 
     def next_question(self, responses: list[str]) -> str | None:

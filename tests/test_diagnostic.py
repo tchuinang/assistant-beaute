@@ -21,6 +21,11 @@ def test_detects_skin_type(response, skin_type):
     assert system.diagnose([response]).skin_type.name == skin_type
 
 
+def test_oily_signs_do_not_contradict_combination_skin():
+    responses = ["Plutôt mixte, mon front brille.", "J'ai des points noirs sur le nez, mais pas de rides."]
+    assert system.diagnose(responses).skin_type.name == "Peau Mixte"
+
+
 def test_accents_and_case_do_not_matter():
     assert system.diagnose(["PEAU SECHE"]) == system.diagnose(["peau sèche"])
 
