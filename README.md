@@ -8,7 +8,7 @@ Un conseiller cosmétique conversationnel : il pose quelques questions, estime l
 
 ![Profil, conversation et routine proposés par l'assistant](docs/apercu.png)
 
-> Prototype personnel. Les marques, les produits et les prix sont fictifs. Les conseils ne remplacent pas l'avis d'un ou une dermatologue.
+> Projet personnel. Les marques, les produits et les prix sont fictifs. Les conseils ne remplacent pas l'avis d'un ou une dermatologue.
 
 ## Fonctionnalités
 
