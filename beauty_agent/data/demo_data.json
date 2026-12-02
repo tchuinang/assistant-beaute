@@ -1,0 +1,49 @@
+{
+  "skin_types": [
+    {"name": "Peau Sèche", "characteristics": "Manque de sébum, tiraillements, squames."},
+    {"name": "Peau Grasse", "characteristics": "Excès de sébum, pores dilatés, brillance."},
+    {"name": "Peau Mixte", "characteristics": "Zone T grasse, joues sèches ou normales."},
+    {"name": "Peau Normale", "characteristics": "Équilibrée, peu de problèmes."},
+    {"name": "Peau Sensible", "characteristics": "Réactive, rougeurs, irritations."},
+    {"name": "Peau Acnéique", "characteristics": "Présence de boutons, points noirs, inflammations."},
+    {"name": "Peau Mature", "characteristics": "Perte d'élasticité, rides, ridules."}
+  ],
+  "skin_problems": [
+    {"name": "Acné", "description": "Boutons, points noirs.", "causes": "Excès de sébum, bactéries, inflammation."},
+    {"name": "Sécheresse", "description": "Peau qui tiraille, squames, démangeaisons.", "causes": "Manque d'hydratation, facteurs environnementaux."},
+    {"name": "Rougeurs", "description": "Zones rouges, irritations, sensations de chaleur.", "causes": "Sensibilité, rosacée, facteurs externes."},
+    {"name": "Pores Dilatés", "description": "Pores visibles, texture de peau irrégulière.", "causes": "Excès de sébum, perte d'élasticité."},
+    {"name": "Rides et Ridules", "description": "Lignes fines et profondes sur la peau.", "causes": "Vieillissement, exposition solaire, déshydratation."}
+  ],
+  "ingredients": [
+    {"name": "Acide Hyaluronique", "properties": "Humectant", "benefits": "Hydrate et repulpe la peau", "potential_risks": "Aucun connu"},
+    {"name": "Huile de Jojoba", "properties": "Séborégulatrice, non comédogène", "benefits": "Hydrate et équilibre le sébum", "potential_risks": "Rarement allergie"},
+    {"name": "Aloe Vera", "properties": "Apaisant", "benefits": "Calme les irritations et hydrate", "potential_risks": "Rarement allergie"},
+    {"name": "Niacinamide", "properties": "Antioxydant", "benefits": "Réduit les rougeurs et régule le sébum", "potential_risks": "Rougeurs temporaires"},
+    {"name": "Huile de Rose Musquée", "properties": "Nourrissante", "benefits": "Nourrit la peau et améliore son aspect", "potential_risks": "Comédogène pour certaines peaux"},
+    {"name": "Beurre de Karité", "properties": "Émollient", "benefits": "Nourrit et protège les peaux sèches", "potential_risks": "Rarement allergie"},
+    {"name": "Argile Blanche", "properties": "Absorbante", "benefits": "Nettoie en douceur et absorbe l'excès de sébum", "potential_risks": "Aucun connu"},
+    {"name": "Oxyde de Zinc", "properties": "Filtre solaire minéral", "benefits": "Protège des UV", "potential_risks": "Aucun connu"}
+  ],
+  "products": [
+    {"name": "Lait Nettoyant Karité", "brand": "BioCosm", "category": "nettoyant", "description": "Nettoyant doux qui respecte les peaux sèches et sensibles.", "price": 16.90, "bio_certified": true, "ingredients": ["Beurre de Karité", "Aloe Vera"], "skin_types": ["Peau Sèche", "Peau Sensible", "Peau Mature", "Peau Normale"], "skin_problems": ["Sécheresse"]},
+    {"name": "Gel Nettoyant Argile Blanche", "brand": "Pureté Bio", "category": "nettoyant", "description": "Gel purifiant pour peaux mixtes, grasses et à imperfections.", "price": 14.50, "bio_certified": true, "ingredients": ["Argile Blanche"], "skin_types": ["Peau Grasse", "Peau Mixte", "Peau Acnéique"], "skin_problems": ["Acné", "Pores Dilatés"]},
+    {"name": "Sérum Hydratant Intense", "brand": "BioCosm", "category": "sérum", "description": "Sérum à l'acide hyaluronique pour une hydratation profonde.", "price": 29.99, "bio_certified": true, "ingredients": ["Acide Hyaluronique"], "skin_types": ["Peau Sèche", "Peau Normale"], "skin_problems": ["Sécheresse"]},
+    {"name": "Sérum Anti-Imperfections Niacinamide", "brand": "Pureté Bio", "category": "sérum", "description": "Sérum concentré en niacinamide pour les peaux à imperfections.", "price": 35.00, "bio_certified": true, "ingredients": ["Niacinamide"], "skin_types": ["Peau Acnéique", "Peau Grasse", "Peau Mixte"], "skin_problems": ["Acné", "Pores Dilatés"]},
+    {"name": "Huile Nourrissante Rose Musquée", "brand": "Éclat Naturel", "category": "sérum", "description": "Huile de soin pour les peaux marquées par les ridules.", "price": 39.99, "bio_certified": true, "ingredients": ["Huile de Rose Musquée"], "skin_types": ["Peau Mature"], "skin_problems": ["Rides et Ridules"]},
+    {"name": "Gel Apaisant Aloe Vera", "brand": "Verte Beauté", "category": "hydratant", "description": "Gel rafraîchissant à l'aloe vera pour peaux sensibles.", "price": 18.00, "bio_certified": true, "ingredients": ["Aloe Vera"], "skin_types": ["Peau Sensible"], "skin_problems": ["Rougeurs"]},
+    {"name": "Crème Équilibrante Jojoba", "brand": "Naturellement Belle", "category": "hydratant", "description": "Crème légère à l'huile de jojoba pour peaux grasses et mixtes.", "price": 24.50, "bio_certified": true, "ingredients": ["Huile de Jojoba"], "skin_types": ["Peau Grasse", "Peau Mixte", "Peau Acnéique"], "skin_problems": ["Pores Dilatés"]},
+    {"name": "Crème Riche Karité", "brand": "Verte Beauté", "category": "hydratant", "description": "Crème nourrissante pour peaux sèches et matures.", "price": 22.00, "bio_certified": true, "ingredients": ["Beurre de Karité", "Acide Hyaluronique"], "skin_types": ["Peau Sèche", "Peau Mature", "Peau Normale"], "skin_problems": ["Sécheresse", "Rides et Ridules"]},
+    {"name": "Protection Solaire Minérale", "brand": "Éclat Naturel", "category": "protection", "description": "Protection minérale à large spectre, sans parfum.", "price": 21.50, "bio_certified": false, "ingredients": ["Oxyde de Zinc", "Aloe Vera"], "skin_types": ["Peau Sèche", "Peau Grasse", "Peau Mixte", "Peau Normale", "Peau Sensible", "Peau Acnéique", "Peau Mature"], "skin_problems": ["Rides et Ridules", "Rougeurs"]}
+  ],
+  "care_tips": [
+    {"title": "Routine hydratation pour peau sèche", "content": "Nettoyez avec un soin doux, appliquez un sérum hydratant, puis une crème riche.", "skin_type": "Peau Sèche"},
+    {"title": "Équilibrer une peau grasse", "content": "Nettoyez matin et soir sans décaper, puis appliquez une crème légère non comédogène.", "skin_type": "Peau Grasse"},
+    {"title": "Deux zones, deux gestes", "content": "Utilisez une texture légère sur la zone T et une crème plus nourrissante sur les joues.", "skin_type": "Peau Mixte"},
+    {"title": "Garder l'équilibre", "content": "Une routine simple suffit : nettoyer, hydrater et se protéger du soleil.", "skin_type": "Peau Normale"},
+    {"title": "Introduire un produit à la fois", "content": "Testez chaque nouveau soin sur une petite zone pendant 24 à 48 heures.", "skin_type": "Peau Sensible"},
+    {"title": "Protéger chaque matin", "content": "Une protection solaire quotidienne aide à limiter l'apparition des rides.", "skin_type": "Peau Mature"},
+    {"title": "Gestes contre les imperfections", "content": "Nettoyez deux fois par jour et évitez de toucher les boutons.", "skin_problem": "Acné"},
+    {"title": "Apaiser les rougeurs", "content": "Privilégiez les soins sans parfum et sans alcool, et évitez l'eau très chaude.", "skin_problem": "Rougeurs"}
+  ]
+}

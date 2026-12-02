@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: beauty_db
+          MYSQL_USER: beauty_agent
+          MYSQL_PASSWORD: tests-uniquement
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ubeauty_agent -ptests-uniquement"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Qualité du code
+        run: ruff check . && ruff format --check .
+      - name: Tests avec SQLite
+        run: pytest
+      - name: Tests avec MySQL
+        env:
+          TEST_MYSQL: "1"
+          DB_HOST: 127.0.0.1
+          DB_PASSWORD: tests-uniquement
+        run: pytest
