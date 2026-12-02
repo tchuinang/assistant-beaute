@@ -12,7 +12,7 @@ Un conseiller cosmétique conversationnel : il pose quelques questions, estime l
 
 ## Fonctionnalités
 
-- **Conversation** avec un agent LangGraph et Gemini, qui consulte le catalogue grâce à des outils au lieu d'inventer des produits.
+- **Conversation** avec un agent LangGraph et Claude, qui consulte le catalogue grâce à des outils au lieu d'inventer des produits.
 - **Mode guidé sans clé API** : trois questions suffisent pour tester l'application gratuitement.
 - **Diagnostic par règles**, qui gère les accents et les négations (« je n'ai pas de rides »).
 - **Score expliqué** : type de peau, problèmes repérés, certification bio, prix et tolérance des ingrédients.
@@ -33,11 +33,13 @@ streamlit run app.py
 
 L'application s'ouvre sur http://localhost:8501. La base de démonstration (SQLite) est créée au premier lancement.
 
-### Activer l'agent Gemini
+### Activer l'agent Claude
 
 1. Copiez `.env.example` en `.env`.
-2. Renseignez `GOOGLE_API_KEY` (clé à créer sur [Google AI Studio](https://aistudio.google.com/apikey)).
+2. Renseignez `ANTHROPIC_API_KEY` (clé à créer sur la [console Claude](https://platform.claude.com)). L'usage de l'API est payant.
 3. Relancez l'application.
+
+Pour maîtriser les coûts, l'agent donne au plus 10 réponses par conversation et 40 par jour (`MAX_AI_REPLIES_PER_DAY`). Au-delà, ou si l'API ne répond pas, l'application passe aux questions guidées. Le compteur repart de zéro si l'application redémarre : fixez aussi une limite de dépenses dans la console.
 
 ### Utiliser MySQL
 
@@ -52,7 +54,7 @@ python -m beauty_agent.init_db
 ```mermaid
 flowchart LR
     U[Personne] --> S[Interface Streamlit]
-    S --> A{Clé Gemini ?}
+    S --> A{Clé Claude et quota ?}
     A -- oui --> L[Agent LangGraph]
     A -- non --> G[Questions guidées]
     L <--> T[Outils : profils, produits, conseils]
@@ -98,7 +100,7 @@ Les tests utilisent un faux modèle de langage : ils ne demandent ni clé API ni
 
 ## Technologies
 
-Python · LangGraph · LangChain · Gemini · Streamlit · MySQL / SQLite · pytest
+Python · LangGraph · LangChain · API Claude · Streamlit · MySQL / SQLite · pytest
 
 ---
 

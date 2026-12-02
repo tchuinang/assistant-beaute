@@ -4,7 +4,7 @@ import logging
 
 import streamlit as st
 
-from beauty_agent.agent import Advisor, BeautyAgent, create_advisor, user_responses
+from beauty_agent.agent import Advisor, LimitedAdvisor, create_advisor, user_responses
 from beauty_agent.database import BeautyDatabase
 from beauty_agent.diagnostic import QUESTIONS, Diagnosis, SkinDiagnosticSystem
 from beauty_agent.recommendation import ProductRecommendationEngine
@@ -42,7 +42,7 @@ def show_profile(diagnosis: Diagnosis, with_ai: bool) -> None:
         if st.button("Nouvelle consultation", width="stretch"):
             st.session_state.history = [("assistant", WELCOME)]
             st.rerun()
-        st.caption("Mode : agent Gemini" if with_ai else "Mode : questions guidées (sans clé API)")
+        st.caption("Mode : agent Claude" if with_ai else "Mode : questions guidées (sans clé API)")
 
 
 def show_routine(db: BeautyDatabase, diagnosis: Diagnosis) -> None:
@@ -88,7 +88,7 @@ def main() -> None:
 
     responses = user_responses(history)
     diagnosis = SkinDiagnosticSystem().diagnose(responses)
-    show_profile(diagnosis, with_ai=isinstance(advisor, BeautyAgent))
+    show_profile(diagnosis, with_ai=isinstance(advisor, LimitedAdvisor))
     for role, text in history:
         with st.chat_message(role, avatar="🌿" if role == "assistant" else None):
             st.write(text)

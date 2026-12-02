@@ -13,7 +13,7 @@ APP = str(Path(__file__).parent.parent / "app.py")
 def app(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_ENGINE", "sqlite")
     monkeypatch.setenv("SQLITE_PATH", str(tmp_path / "app.db"))
-    monkeypatch.setenv("GOOGLE_API_KEY", "")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     st.cache_resource.clear()
     return AppTest.from_file(APP, default_timeout=30).run()
 

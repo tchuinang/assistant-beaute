@@ -2,10 +2,19 @@
 
 import json
 
+import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
-from beauty_agent.agent import BeautyAgent, GuidedAdvisor, build_tools, create_advisor
+from beauty_agent.agent import (
+    MAX_AI_REPLIES_PER_CONVERSATION,
+    BeautyAgent,
+    GuidedAdvisor,
+    LimitedAdvisor,
+    build_tools,
+    create_advisor,
+    create_claude,
+)
 
 ANSWERS = [("user", "Ma peau est sèche"), ("user", "Elle tiraille"), ("user", "J'ai des squames")]
 
@@ -72,7 +81,7 @@ def test_unknown_profile_is_reported_to_the_model(db):
 
 
 def test_guided_mode_is_used_without_api_key(db, monkeypatch):
-    monkeypatch.setenv("GOOGLE_API_KEY", "")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     advisor = create_advisor(db)
     assert isinstance(advisor, GuidedAdvisor)
     assert "?" in advisor.reply(ANSWERS[:1])
@@ -81,3 +90,57 @@ def test_guided_mode_is_used_without_api_key(db, monkeypatch):
 
 def test_guided_mode_asks_again_when_answers_are_vague(db):
     assert "pas assez d'indices" in GuidedAdvisor(db).reply([("user", "Bonjour")] * 3)
+
+
+def test_welcome_message_is_not_sent_first(db):
+    model = fake_model(AIMessage("Question ?"))
+    BeautyAgent(db, model).reply([("assistant", "Bonjour !"), *ANSWERS[:1]])
+    assert [type(message) for message in model.received[0]] == [SystemMessage, HumanMessage]
+
+
+def test_refusal_gives_a_clear_answer(db):
+    model = fake_model(AIMessage("", response_metadata={"stop_reason": "refusal"}))
+    assert "Je ne peux pas répondre" in BeautyAgent(db, model).reply(ANSWERS[:1])
+
+
+class FakeAdvisor:
+    def __init__(self, answer):
+        self.answer, self.calls = answer, 0
+
+    def reply(self, history):
+        self.calls += 1
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        return self.answer
+
+
+def test_daily_quota_is_shared_then_guided_mode_takes_over():
+    ai = FakeAdvisor("IA")
+    advisor = LimitedAdvisor(ai, FakeAdvisor("guidé"), daily_limit=2)
+    assert [advisor.reply(ANSWERS) for _ in range(3)] == ["IA", "IA", "guidé"]
+    assert ai.calls == 2
+
+
+def test_long_conversation_stops_calling_claude():
+    ai = FakeAdvisor("IA")
+    history = [("user", "Bonjour")] * (MAX_AI_REPLIES_PER_CONVERSATION + 1)
+    assert LimitedAdvisor(ai, FakeAdvisor("guidé"), daily_limit=99).reply(history) == "guidé"
+    assert ai.calls == 0
+
+
+@pytest.mark.parametrize("failure", [ConnectionError("panne"), ""])
+def test_guided_mode_replaces_a_failed_answer(failure):
+    advisor = LimitedAdvisor(FakeAdvisor(failure), FakeAdvisor("guidé"), daily_limit=5)
+    assert advisor.reply(ANSWERS) == "guidé"
+
+
+def test_claude_request_settings(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "cle-factice")
+    monkeypatch.setenv("CLAUDE_MODEL", "")
+    payload = create_claude()._get_request_payload([HumanMessage("Bonjour")])
+    assert payload["model"] == "claude-opus-5-5"
+    assert payload["output_config"] == {"effort": "low"}
+    assert payload["fallbacks"] == "default"
+
+    monkeypatch.setenv("CLAUDE_MODEL", "claude-haiku-5-5")
+    assert "fallbacks" not in create_claude()._get_request_payload([HumanMessage("Bonjour")])

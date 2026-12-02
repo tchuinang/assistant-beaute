@@ -31,9 +31,14 @@ class DatabaseConfig:
             raise ValueError(f"DB_ENGINE doit valoir « sqlite » ou « mysql », pas « {self.engine} ».")
 
 
-def google_api_key() -> str:
-    return _env("GOOGLE_API_KEY")
+def anthropic_api_key() -> str:
+    return _env("ANTHROPIC_API_KEY")
 
 
-def gemini_model() -> str:
-    return _env("GEMINI_MODEL", "gemini-2.5-flash")
+def claude_model() -> str:
+    return _env("CLAUDE_MODEL", "claude-opus-5-5")
+
+
+def max_ai_replies_per_day() -> int:
+    """Nombre de réponses de Claude par jour, tous visiteurs confondus. Au-delà : questions guidées."""
+    return int(_env("MAX_AI_REPLIES_PER_DAY", "40"))
