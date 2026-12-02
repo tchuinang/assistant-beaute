@@ -4,6 +4,8 @@
 
 Un conseiller cosmétique conversationnel : il pose quelques questions, estime le type de peau, puis propose une routine de soins bio avec un score de compatibilité et une explication pour chaque produit.
 
+**▶️ [Essayer la démo en ligne](https://assistant-beaute.streamlit.app)** (mode guidé, sans modèle de langage. Après une période sans visite, l'application met un peu de temps à se réveiller.)
+
 ![Profil, conversation et routine proposés par l'assistant](docs/apercu.png)
 
 > Prototype personnel. Les marques, les produits et les prix sont fictifs. Les conseils ne remplacent pas l'avis d'un ou une dermatologue.
@@ -16,7 +18,7 @@ Un conseiller cosmétique conversationnel : il pose quelques questions, estime l
 - **Score expliqué** : type de peau, problèmes repérés, certification bio, prix et tolérance des ingrédients.
 - **Routine en quatre étapes** : nettoyer, traiter, hydrater, protéger.
 
-## Essayer en 2 minutes
+## Installer sur son ordinateur
 
 Il faut Python 3.11 ou plus récent.
 
