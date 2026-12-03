@@ -1,5 +1,8 @@
 """Moteur de recommandation : note chaque produit selon plusieurs critères pondérés."""
 
+from dataclasses import dataclass
+from itertools import product as combinations
+
 from .database import BeautyDatabase
 from .diagnostic import Diagnosis
 
@@ -21,7 +24,31 @@ COMPATIBILITY = {
     "Peau Acnéique": {"Acné": 1.0, "Pores Dilatés": 0.8, "Rougeurs": 0.6, "Sécheresse": 0.2, "Rides et Ridules": 0.1},
     "Peau Mature": {"Rides et Ridules": 1.0, "Sécheresse": 0.8, "Rougeurs": 0.5, "Pores Dilatés": 0.4, "Acné": 0.1},
 }
-ROUTINE_STEPS = ("nettoyant", "sérum", "hydratant", "protection")
+
+
+@dataclass(frozen=True)
+class Step:
+    title: str
+    moment: str
+    gesture: str
+
+
+STEPS = {
+    "nettoyant": Step("Nettoyer", "matin et soir", "Massez sur peau humide, puis rincez à l'eau tiède."),
+    "sérum": Step("Traiter", "matin et soir", "Deux ou trois gouttes sur peau propre."),
+    "hydratant": Step("Hydrater", "matin et soir", "Une noisette sur le visage et le cou."),
+    "protection": Step("Protéger", "le matin", "En dernier, en couche généreuse. À renouveler en cas d'exposition."),
+}
+ROUTINE_STEPS = tuple(STEPS)
+OPTIONAL_STEP = "sérum"  # la première étape retirée quand le budget est serré
+
+
+def euros(amount: float) -> str:
+    return f"{amount:.2f} €".replace(".", ",")
+
+
+def total_price(routine: dict[str, dict]) -> float:
+    return round(sum(product["price"] for product in routine.values()), 2)
 
 
 def _ingredient_safety(ingredients: list[dict]) -> float:
@@ -70,11 +97,23 @@ class ProductRecommendationEngine:
         ]
         return sorted(relevant, key=lambda product: product["score"], reverse=True)[:max_products]
 
-    def routine(self, diagnosis: Diagnosis) -> dict[str, dict]:
-        """Le meilleur produit pour chaque étape : nettoyer, traiter, hydrater, protéger."""
+    def routine(self, diagnosis: Diagnosis, budget: float | None = None) -> dict[str, dict]:
+        """Le meilleur produit pour chaque étape : nettoyer, traiter, hydrater, protéger.
+
+        Avec un budget, on garde d'abord le plus d'étapes essentielles possible, puis le sérum, puis la compatibilité.
+        """
         products = self.recommend(diagnosis, max_products=None)
-        best = {step: next((p for p in products if p["category"] == step), None) for step in ROUTINE_STEPS}
-        return {step: product for step, product in best.items() if product}
+        choices = [[None, *(p for p in products if p["category"] == step)] for step in ROUTINE_STEPS]
+
+        def quality(routine: dict[str, dict]) -> tuple:
+            essentials = len(routine.keys() - {OPTIONAL_STEP})
+            return essentials, OPTIONAL_STEP in routine, sum(product["score"] for product in routine.values())
+
+        routines = (
+            {step: product for step, product in zip(ROUTINE_STEPS, choice, strict=True) if product}
+            for choice in combinations(*choices)
+        )
+        return max((r for r in routines if budget is None or total_price(r) <= budget), key=quality, default={})
 
     @staticmethod
     def explain(product: dict, diagnosis: Diagnosis) -> str:

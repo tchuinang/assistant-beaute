@@ -27,6 +27,30 @@ QUESTIONS = [
     "Comment votre peau réagit-elle après le nettoyage ou avec un nouveau produit ?",
 ]
 
+# Réponses proposées sous chaque question : texte du bouton et message envoyé.
+QUICK_REPLIES = [
+    {
+        "Sèche": "Ma peau est plutôt sèche.",
+        "Grasse": "Ma peau est plutôt grasse.",
+        "Mixte": "Ma peau est plutôt mixte.",
+        "Sensible": "Ma peau est plutôt sensible.",
+        "Je ne sais pas": "Je ne connais pas mon type de peau.",
+    },
+    {
+        "Points noirs": "J'ai des points noirs.",
+        "Boutons": "J'ai des boutons.",
+        "Rougeurs": "J'ai des rougeurs.",
+        "Ridules": "J'ai des ridules.",
+        "Rien de gênant": "Rien ne me gêne en particulier.",
+    },
+    {
+        "Elle tiraille": "Elle tiraille après le nettoyage.",
+        "Elle brille vite": "Elle brille vite après le nettoyage.",
+        "Elle picote": "Elle picote avec un nouveau produit.",
+        "Tout va bien": "Elle supporte bien les produits.",
+    },
+]
+
 _CLAUSE_END = re.compile(r"[.,;:!?\n]|\bmais\b|\bpar contre\b")
 # Négation située au plus trois mots avant le signe. « Pas seulement sèche » n'en est pas une.
 _NEGATION = re.compile(r"\b(?:pas(?! (?:que|seulement)\b)|sans|aucune?|jamais|ni)\b(?:\W+\w+){0,3}\W*$")
@@ -71,6 +95,28 @@ def _findings(signs_by_name: dict[str, list[str]], clauses: list[str]) -> list[F
             # 1 signe : 50 %, 2 signes : 75 %, 3 signes : 88 %…
             findings.append(Finding(name, round(1 - 0.5**count, 2)))
     return sorted(findings, key=lambda finding: finding.confidence, reverse=True)
+
+
+def combine(diagnosis: Diagnosis, seen_type: str | None, seen_problems: list[str], responses: list[str]) -> Diagnosis:
+    """Complète les réponses par ce que montre une photo, qui compte comme un signe de plus.
+
+    Un type de peau nommé par la personne prime sur la photo. Un simple indice (« points noirs ») ne suffit pas.
+    """
+
+    def seen(name: str, known: Finding | None) -> Finding:
+        return Finding(name, round(1 - 0.5 * (1 - (known.confidence if known else 0)), 2))
+
+    skin_type = diagnosis.skin_type
+    if seen_type and skin_type and skin_type.name == seen_type:
+        skin_type = seen(seen_type, skin_type)
+    elif seen_type:
+        word = normalize(skin_type.name).split()[-1] if skin_type else ""
+        if not word or (skin_type.confidence <= 0.5 and word not in normalize(" ".join(responses))):
+            skin_type = seen(seen_type, None)
+    problems = {problem.name: problem for problem in diagnosis.skin_problems}
+    for name in dict.fromkeys(seen_problems):
+        problems[name] = seen(name, problems.get(name))
+    return Diagnosis(skin_type, sorted(problems.values(), key=lambda finding: finding.confidence, reverse=True))
 
 
 class SkinDiagnosticSystem:

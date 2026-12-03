@@ -1,5 +1,20 @@
 [theme]
-primaryColor = "#2f7d4f"
+base = "light"
+primaryColor = "#1f4b3a"
+backgroundColor = "#f4f7f3"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1c2b24"
+borderColor = "#d5dfd8"
+linkColor = "#1f4b3a"
+baseRadius = "14px"
+buttonRadius = "full"
+showWidgetBorder = true
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Young Serif':https://fonts.googleapis.com/css2?family=Young+Serif&display=swap, serif"
+headingFontWeights = 400
+
+[server]
+maxUploadSize = 10
 
 [browser]
 gatherUsageStats = false

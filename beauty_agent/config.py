@@ -42,3 +42,8 @@ def claude_model() -> str:
 def max_ai_replies_per_day() -> int:
     """Nombre de réponses de Claude par jour, tous visiteurs confondus. Au-delà : questions guidées."""
     return int(_env("MAX_AI_REPLIES_PER_DAY", "40"))
+
+
+def max_photos_per_day() -> int:
+    """Nombre de photos analysées par jour, tous visiteurs confondus."""
+    return int(_env("MAX_PHOTOS_PER_DAY", "15"))

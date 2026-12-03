@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+import zlib
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
@@ -21,13 +22,19 @@ TABLES = (
 )
 
 
+def _files_version() -> int:
+    """Change dès que le schéma ou le catalogue de démonstration est modifié."""
+    content = b"".join((DATA_DIR / name).read_bytes() for name in ("schema.sql", "demo_data.json"))
+    return zlib.crc32(content.replace(b"\r\n", b"\n")) & 0x7FFFFFFF
+
+
 class BeautyDatabase:
     """Base MySQL ou SQLite. Une connexion est ouverte puis fermée à chaque opération."""
 
     def __init__(self, config: DatabaseConfig | None = None, auto_init: bool = True):
         self.config = config or DatabaseConfig()
-        if auto_init and self.config.engine == "sqlite" and not self.is_initialized():
-            self.initialize()
+        if auto_init and self.config.engine == "sqlite" and self._catalogue_version() != _files_version():
+            self.initialize(reset=True)
 
     # ------------------------------------------------------------------ connexion
 
@@ -63,6 +70,10 @@ class BeautyDatabase:
 
     # ------------------------------------------------------------------ initialisation
 
+    def _catalogue_version(self) -> int:
+        """Version du catalogue chargé dans SQLite (0 pour une base neuve)."""
+        return self._query("PRAGMA user_version")[0]["user_version"]
+
     def is_initialized(self) -> bool:
         if self.config.engine == "sqlite":
             return bool(self._query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'care_tips'"))
@@ -83,6 +94,8 @@ class BeautyDatabase:
             for statement in filter(None, (part.strip() for part in schema.split(";"))):
                 cur.execute(statement)
             self._load_demo_data(cur, data)
+            if self.config.engine == "sqlite":
+                cur.execute(f"PRAGMA user_version = {_files_version()}")
 
     def _load_demo_data(self, cur, data: dict) -> None:
         def insert(table: str, row: dict) -> int:

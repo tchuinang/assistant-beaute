@@ -1,0 +1,44 @@
+:root { --forest: #1f4b3a; --ink: #1c2b24; --muted: #55675e; --line: #d5dfd8; --peach: #f3b795; }
+[data-testid="stMainBlockContainer"] { max-width: 1140px; padding-top: 4.6rem; padding-bottom: 3rem; }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 24px; overflow: hidden;
+  background: var(--forest); color: #fff; border-radius: 26px; padding: 40px 0 0 44px; }
+.hero-text { padding-bottom: 40px; }
+.hero h1 { font-family: "Young Serif", serif; font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08;
+  letter-spacing: -.01em; margin: 0 0 14px; padding: 0; color: #fff; text-wrap: balance; }
+.hero p { font-size: 1.06rem; line-height: 1.55; margin: 0; max-width: 44ch; color: #d9e6de; }
+.hero img { width: 100%; display: block; align-self: end; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.bar img { width: 38px; height: 38px; }
+.bar h1 { font-family: "Young Serif", serif; font-weight: 400; font-size: 1.55rem; margin: 0; padding: 0; color: var(--forest); }
+.profile { background: var(--forest); color: #fff; border-radius: 20px; padding: 20px 22px; }
+.profile small { color: #b9d0c3; font-size: .86rem; }
+.profile strong { display: block; font-family: "Young Serif", serif; font-weight: 400; font-size: 1.7rem; line-height: 1.2; }
+.profile ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+.profile li { margin: 0; padding: 0; font-size: .93rem; }
+.meter { display: block; height: 5px; margin-top: 4px; border-radius: 9px; background: #ffffff2e; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 9px; background: var(--peach); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 168px; object-fit: contain; display: block; }
+.card div { padding: 15px 17px 17px; display: flex; flex-direction: column; flex: 1; }
+.card .step { color: var(--muted); font-size: .87rem; }
+.card .step b { color: var(--forest); }
+.card h3 { font-family: Figtree, sans-serif; font-weight: 700; font-size: 1.06rem; line-height: 1.3; margin: 5px 0 2px; padding: 0; color: var(--ink); }
+.card .brand { color: var(--muted); font-size: .88rem; }
+.card .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: 14px; }
+.card .price { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .match { font-size: .86rem; color: var(--forest); font-weight: 600; }
+.card details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 9px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.card summary { cursor: pointer; color: var(--forest); font-weight: 600; }
+.total { font-size: 1.1rem; }
+.total b { font-variant-numeric: tabular-nums; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 34px; }
+.tips p { margin: 0; line-height: 1.5; color: var(--muted); border-top: 2px solid var(--peach); padding-top: 10px; }
+.tips b { display: block; color: var(--ink); }
+.st-key-chat { background: #fff; }
+.st-key-chat [data-testid="stChatMessageAvatarCustom"] { background: #e4eee7; }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding: 28px 24px 0; gap: 0; }
+  .hero-text { padding-bottom: 12px; }
+  .hero img { max-height: 170px; object-fit: contain; object-position: bottom; }
+}
